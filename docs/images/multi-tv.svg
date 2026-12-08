@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" font-family="Helvetica, Arial, sans-serif">
+  <title>Illustration: one motion event pops the camera up on every Fire TV that lists it</title>
+  <defs>
+    <linearGradient id="cam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3138"/><stop offset="1" stop-color="#4a525b"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/>
+    </marker>
+    <g id="popup">
+      <rect width="150" height="84" rx="3" fill="url(#cam)" stroke="#fff" stroke-opacity="0.4"/>
+      <path d="M0 64 L55 36 L95 36 L150 64 L150 84 L0 84 Z" fill="#5d666f"/>
+      <circle cx="98" cy="46" r="5" fill="#c9ced3"/>
+      <rect x="91" y="52" width="14" height="22" rx="3" fill="#c9ced3"/>
+      <rect width="150" height="16" fill="#000" opacity="0.55"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="760" fill="#f4f5f7"/>
+
+  <!-- motion source -->
+  <rect x="510" y="30" width="580" height="96" rx="14" fill="#fff" stroke="#d1d5db" stroke-width="2"/>
+  <text x="800" y="70" text-anchor="middle" font-size="26" font-weight="bold" fill="#111827">Motion: FRONT DOOR</text>
+  <text x="800" y="104" text-anchor="middle" font-size="19" fill="#6b7280">NVR webhook · HA motion sensor · your adapter</text>
+
+  <!-- HA -->
+  <rect x="470" y="190" width="660" height="96" rx="14" fill="#18bcf2" />
+  <text x="800" y="232" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">Home Assistant core automation</text>
+  <text x="800" y="266" text-anchor="middle" font-size="19" fill="#eaf8fe">which TVs list front_door? → quickbars.open to each</text>
+  <line x1="800" y1="126" x2="800" y2="186" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <line x1="680" y1="286" x2="310" y2="390" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="800" y1="286" x2="800" y2="390" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="920" y1="286" x2="1290" y2="390" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- TV 1 -->
+  <g transform="translate(110,400)">
+    <rect width="400" height="235" rx="10" fill="#18181b"/>
+    <rect x="10" y="10" width="380" height="214" fill="#7c3a5c"/>
+    <path d="M10 170 L110 120 L200 160 L300 110 L390 150 L390 224 L10 224 Z" fill="#3b2140"/>
+    <use href="#popup" x="228" y="22"/>
+    <text x="200" y="275" text-anchor="middle" font-size="22" font-weight="bold" fill="#111827">Living room</text>
+    <text x="200" y="303" text-anchor="middle" font-size="18" fill="#6b7280">cams: driveway, front_door, backyard</text>
+  </g>
+  <!-- TV 2 -->
+  <g transform="translate(600,400)">
+    <rect width="400" height="235" rx="10" fill="#18181b"/>
+    <rect x="10" y="10" width="380" height="214" fill="#1f4e5f"/>
+    <rect x="30" y="140" width="70" height="70" rx="6" fill="#2f6f86"/><rect x="110" y="140" width="70" height="70" rx="6" fill="#2f6f86"/><rect x="190" y="140" width="70" height="70" rx="6" fill="#2f6f86"/><rect x="270" y="140" width="70" height="70" rx="6" fill="#2f6f86"/>
+    <use href="#popup" x="228" y="22"/>
+    <text x="200" y="275" text-anchor="middle" font-size="22" font-weight="bold" fill="#111827">Bedroom</text>
+    <text x="200" y="303" text-anchor="middle" font-size="18" fill="#6b7280">cams: front_door</text>
+  </g>
+  <!-- TV 3 -->
+  <g transform="translate(1090,400)">
+    <rect width="400" height="235" rx="10" fill="#18181b"/>
+    <rect x="10" y="10" width="380" height="214" fill="#3d4a2a"/>
+    <circle cx="120" cy="110" r="45" fill="#6b7a3e"/>
+    <use href="#popup" x="228" y="22"/>
+    <text x="200" y="275" text-anchor="middle" font-size="22" font-weight="bold" fill="#111827">Patio</text>
+    <text x="200" y="303" text-anchor="middle" font-size="18" fill="#6b7280">cams: driveway, front_door</text>
+  </g>
+
+  <text x="800" y="745" fill="#9ca3af" font-size="18" text-anchor="middle">Illustration, not a real screenshot</text>
+</svg>

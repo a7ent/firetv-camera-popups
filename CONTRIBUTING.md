@@ -20,3 +20,5 @@ core package, so adapters stay independent of each other.
 - Fire TV models you've confirmed working (and whether they needed `software_decoder`)
 - Cameras whose RTSP does / doesn't play in QuickBars, and the workaround
 - Fixes to the docs
+- Installer reports: Fire TV model + Fire OS version where `installer/install-quickbars-firetv.sh`
+  worked (or didn't)

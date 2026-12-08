@@ -2,6 +2,9 @@
 
 **Motion at the door → the camera pops up over whatever you're watching on your Fire TV.**
 
+![A camera popup in the corner of a Fire TV while a movie plays](docs/images/popup-mockup.svg)
+<sub>Illustration. The real popup's look comes from the QuickBars app.</sub>
+
 Live RTSP picture-in-picture in the corner of the screen, on every Fire TV you choose,
 for 30 seconds, then it gets out of the way. Netflix, Prime Video, YouTube, Kodi, the home
 screen: it doesn't matter what's playing.
@@ -12,7 +15,21 @@ which does the actual on-screen popup. This repo is the glue: a tested, data-dri
 setup for multiple cameras × multiple Fire TVs, plus everything we learned getting it to
 work reliably on Fire TV Sticks.
 
+## Yes, it works on Fire TV, with one fix
+QuickBars is made for Android TV / Google TV. On Amazon Fire TV it runs fine, **but Fire OS
+won't let you grant the two permissions it needs** ("Display over other apps" and its
+Accessibility service): the Settings screens hide them for sideloaded apps. We worked out
+how to grant them over ADB, and **[the installer](installer/install-quickbars-firetv.sh)
+does it in one command**:
+
+```bash
+./installer/install-quickbars-firetv.sh <fire-tv-ip> quickbars.apk
+```
+Details and the manual commands: [docs/fire-tv-setup.md](docs/fire-tv-setup.md).
+
 ## How it works
+
+![One motion event pops the camera up on every Fire TV that lists it](docs/images/multi-tv.svg)
 
 ```
  motion source ──(trigger adapter)──▶ input_boolean.motion_<camera> ──▶ core automation
@@ -36,8 +53,8 @@ work reliably on Fire TV Sticks.
 | *yours?* | Blue Iris, Synology, Scrypted, doorbell press... | [Contribute an adapter](CONTRIBUTING.md) |
 
 ## Quick start
-1. **Fire TV:** install QuickBars, connect it to Home Assistant, note each TV's app ID
-   → [docs/fire-tv-setup.md](docs/fire-tv-setup.md)
+1. **Fire TV:** run the [installer](installer/) on each TV, connect QuickBars to Home
+   Assistant, note each TV's app ID → [docs/fire-tv-setup.md](docs/fire-tv-setup.md)
 2. **Home Assistant:** enable packages in `configuration.yaml`:
    ```yaml
    homeassistant:

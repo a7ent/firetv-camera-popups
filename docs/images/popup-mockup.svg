@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" font-family="Helvetica, Arial, sans-serif">
+  <title>Illustration: a camera popup in the top-right corner of a Fire TV screen while a movie plays</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a4a"/><stop offset="0.55" stop-color="#c0566b"/><stop offset="1" stop-color="#f3a35c"/>
+    </linearGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3138"/><stop offset="1" stop-color="#4a525b"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2a2e"/><stop offset="1" stop-color="#111114"/>
+    </linearGradient>
+    <clipPath id="screen"><rect x="60" y="50" width="1480" height="833"/></clipPath>
+    <clipPath id="cam"><rect x="1000" y="90" width="500" height="281" rx="6"/></clipPath>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#e9ebef"/>
+  <!-- TV -->
+  <rect x="40" y="30" width="1520" height="873" rx="18" fill="url(#bezel)"/>
+  <rect x="740" y="903" width="120" height="40" fill="#1a1a1d"/>
+  <rect x="560" y="940" width="480" height="18" rx="9" fill="#1a1a1d"/>
+
+  <!-- The movie that is playing -->
+  <g clip-path="url(#screen)">
+    <rect x="60" y="50" width="1480" height="833" fill="url(#sky)"/>
+    <circle cx="520" cy="560" r="110" fill="#ffd08a" opacity="0.9"/>
+    <path d="M60 640 L320 470 L520 600 L760 420 L1040 610 L1260 500 L1540 640 L1540 883 L60 883 Z" fill="#3b2140"/>
+    <path d="M60 720 L400 610 L700 700 L1000 620 L1300 700 L1540 660 L1540 883 L60 883 Z" fill="#24142a"/>
+    <rect x="60" y="783" width="1480" height="100" fill="#000" opacity="0.35"/>
+    <text x="110" y="835" fill="#fff" font-size="30" opacity="0.85">Whatever you're watching keeps playing underneath</text>
+    <!-- progress bar -->
+    <rect x="110" y="852" width="1380" height="6" rx="3" fill="#fff" opacity="0.3"/>
+    <rect x="110" y="852" width="610" height="6" rx="3" fill="#fff" opacity="0.9"/>
+  </g>
+
+  <!-- The popup -->
+  <g filter="url(#shadow)">
+    <rect x="1000" y="90" width="500" height="281" rx="6" fill="#000"/>
+  </g>
+  <g clip-path="url(#cam)">
+    <!-- stylized night-vision driveway camera view -->
+    <rect x="1000" y="90" width="500" height="281" fill="url(#night)"/>
+    <path d="M1000 300 L1180 205 L1320 205 L1500 300 L1500 371 L1000 371 Z" fill="#5d666f"/>
+    <path d="M1235 205 L1250 371 L1262 371 L1265 205 Z" fill="#8a939b" opacity="0.6"/>
+    <rect x="1030" y="150" width="140" height="95" fill="#3a4148"/>
+    <path d="M1020 152 L1100 110 L1180 152 Z" fill="#30363c"/>
+    <rect x="1085" y="195" width="30" height="50" fill="#1f2428"/>
+    <rect x="1440" y="160" width="10" height="110" fill="#1f2428"/>
+    <circle cx="1445" cy="158" r="13" fill="#e8e4c9" opacity="0.8"/>
+    <!-- a person walking up -->
+    <g fill="#c9ced3">
+      <circle cx="1290" cy="232" r="11"/>
+      <path d="M1278 246 h24 l5 42 h-9 l-3 34 h-7 l-2 -30 l-2 30 h-7 l-3 -34 h-9 Z"/>
+    </g>
+    <!-- motion box -->
+    <rect x="1266" y="214" width="50" height="112" fill="none" stroke="#ffcc00" stroke-width="3"/>
+    <!-- camera overlay text -->
+    <rect x="1000" y="90" width="500" height="44" fill="#000" opacity="0.55"/>
+    <text x="1018" y="120" fill="#fff" font-size="22" font-weight="bold">FRONT DOOR</text>
+    <circle cx="1418" cy="112" r="7" fill="#ff3b30"/>
+    <text x="1432" y="119" fill="#fff" font-size="18">LIVE</text>
+    <text x="1018" y="358" fill="#fff" font-size="15" opacity="0.8">auto-hides in 30 s</text>
+  </g>
+  <rect x="1000" y="90" width="500" height="281" rx="6" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
+
+  <!-- caption -->
+  <text x="800" y="990" fill="#6b7280" font-size="20" text-anchor="middle">Illustration, not a real screenshot</text>
+</svg>
