@@ -1,0 +1,52 @@
+# Same core automation for the HA automation UI editor (Settings → Automations → ⋮ → Edit in YAML).
+# NOTE: !secret does not work in UI-created automations, so URLs and app IDs go in directly.
+# If you share your config, remove them first.
+alias: Fire TV Camera Popups (core)
+mode: parallel
+max: 20
+triggers:
+  - trigger: state
+    entity_id: input_boolean.motion_driveway
+    to: "on"
+    id: driveway
+  - trigger: state
+    entity_id: input_boolean.motion_front_door
+    to: "on"
+    id: front_door
+variables:
+  cams:
+    driveway:
+      rtsp: rtsp://USER:PASS@NVR_HOST:8000/++stream?cameraNum=1&codec=h264
+      title: DRIVEWAY
+    front_door:
+      rtsp: rtsp://USER:PASS@CAMERA_IP:554/cam/realmonitor?channel=1&subtype=1
+      title: FRONT DOOR
+  tvs:
+    - name: Living room Fire TV
+      app_id: ABCD1234
+      cams: [driveway, front_door]
+      software_decoder: false
+    - name: Bedroom Fire TV
+      app_id: EFGH5678
+      cams: [front_door]
+      software_decoder: true
+  cam: "{{ cams[trigger.id] }}"
+  targets: "{{ tvs | selectattr('cams', 'contains', trigger.id) | list }}"
+actions:
+  - repeat:
+      for_each: "{{ targets }}"
+      sequence:
+        - event: quickbars.open
+          event_data:
+            id: "{{ repeat.item.app_id }}"
+            rtsp_url: "{{ cam.rtsp }}"
+            position: top_right
+            size_px: { w: 640, h: 360 }
+            auto_hide: 30
+            show_title: true
+            camera_title: "{{ cam.title }}"
+            show_toast: false
+            mute_audio: true
+            rtsp_transport: tcp
+            rtsp_latency: balanced
+            software_decoder: "{{ repeat.item.software_decoder }}"

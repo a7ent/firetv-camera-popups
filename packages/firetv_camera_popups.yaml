@@ -1,0 +1,86 @@
+# firetv_camera_popups.yaml — CORE package
+# Pops a live camera picture-in-picture over whatever is playing on your Fire TV(s)
+# when that camera's motion helper turns on.
+#
+# CONTRACT: anything that turns on  input_boolean.motion_<camera>  shows <camera>
+# on every TV whose `cams` list contains it. HOW the helper gets turned on is up to
+# a trigger adapter (see ../triggers/). This file never needs to know.
+#
+# Install: copy into <config>/packages/ (with `homeassistant: packages: !include_dir_named packages`
+# in configuration.yaml), add your RTSP URLs to secrets.yaml, restart HA.
+
+input_boolean:
+  motion_driveway:
+    name: Motion - Driveway
+    icon: mdi:motion-sensor
+  motion_front_door:
+    name: Motion - Front Door
+    icon: mdi:motion-sensor
+  motion_backyard:
+    name: Motion - Backyard
+    icon: mdi:motion-sensor
+  # add one per camera: motion_<camera>
+
+automation:
+  - id: firetv_camera_popups_core
+    alias: Fire TV Camera Popups (core)
+    description: >-
+      On motion_<camera> turning on, send a quickbars.open event to every Fire TV
+      whose cams list includes that camera. One automation for all cameras and TVs.
+    mode: parallel
+    max: 20
+    triggers:
+      # one trigger per camera; the trigger id MUST equal the key in `cams` below
+      - trigger: state
+        entity_id: input_boolean.motion_driveway
+        to: "on"
+        id: driveway
+      - trigger: state
+        entity_id: input_boolean.motion_front_door
+        to: "on"
+        id: front_door
+      - trigger: state
+        entity_id: input_boolean.motion_backyard
+        to: "on"
+        id: backyard
+    variables:
+      cams:
+        driveway:
+          rtsp: !secret firetv_popup_rtsp_driveway
+          title: DRIVEWAY
+        front_door:
+          rtsp: !secret firetv_popup_rtsp_front_door
+          title: FRONT DOOR
+        backyard:
+          rtsp: !secret firetv_popup_rtsp_backyard
+          title: BACKYARD
+      tvs:
+        # app_id = the ID the QuickBars app shows on THAT TV (one per TV, not per camera)
+        - name: Living room Fire TV
+          app_id: !secret firetv_popup_appid_living_room
+          cams: [driveway, front_door, backyard]
+          software_decoder: false
+        - name: Bedroom Fire TV
+          app_id: !secret firetv_popup_appid_bedroom
+          cams: [front_door]
+          software_decoder: true   # set true if a stick shows a black/failed popup (see docs/troubleshooting.md)
+      cam: "{{ cams[trigger.id] }}"
+      targets: "{{ tvs | selectattr('cams', 'contains', trigger.id) | list }}"
+    actions:
+      - repeat:
+          for_each: "{{ targets }}"
+          sequence:
+            - event: quickbars.open
+              event_data:
+                id: "{{ repeat.item.app_id }}"
+                rtsp_url: "{{ cam.rtsp }}"
+                position: top_right
+                size_px: { w: 640, h: 360 }
+                auto_hide: 30
+                show_title: true
+                camera_title: "{{ cam.title }}"
+                show_toast: false
+                mute_audio: true
+                rtsp_transport: tcp
+                rtsp_latency: balanced
+                software_decoder: "{{ repeat.item.software_decoder }}"

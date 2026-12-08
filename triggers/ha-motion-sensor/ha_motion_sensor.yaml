@@ -1,0 +1,18 @@
+# Trigger adapter: any Home Assistant motion/occupancy binary_sensor -> input_boolean.motion_<camera>
+# STATUS: UNTESTED by the maintainers — standard HA, but please report back (see CONTRIBUTING.md).
+# Works with any integration that gives you a binary_sensor for motion/person/vehicle
+# (e.g. Frigate, UniFi Protect, Reolink, Blue Iris via MQTT...). Replace the entity_id.
+automation:
+  - id: firetv_popup_sensor_backyard
+    alias: Camera motion sensor - Backyard
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.backyard_motion   # <- your camera's motion entity
+        to: "on"
+    actions:
+      - action: input_boolean.turn_on
+        target: { entity_id: input_boolean.motion_backyard }
+      - delay: { seconds: 30 }
+      - action: input_boolean.turn_off
+        target: { entity_id: input_boolean.motion_backyard }

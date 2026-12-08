@@ -1,0 +1,19 @@
+# Trigger adapter: SecuritySpy motion -> HA webhook -> input_boolean.motion_<camera>
+# STATUS: tested (this is the setup the project was built on).
+# Copy into the same package (or another file under packages/). One automation per camera.
+automation:
+  - id: firetv_popup_webhook_driveway
+    alias: Camera motion webhook - Driveway
+    mode: restart            # new motion restarts the 30 s hold instead of stacking
+    triggers:
+      - trigger: webhook
+        webhook_id: CHANGE-ME-long-random-string-driveway   # treat like a password
+        allowed_methods: [GET, POST]
+        local_only: true
+    actions:
+      - action: input_boolean.turn_on
+        target: { entity_id: input_boolean.motion_driveway }
+      - delay: { seconds: 30 }
+      - action: input_boolean.turn_off
+        target: { entity_id: input_boolean.motion_driveway }
+  # copy the block above for each camera, changing the three driveway references
