@@ -2,8 +2,10 @@
 
 **Motion at the door → the camera pops up over whatever you're watching on your Fire TV.**
 
-![A camera popup in the corner of a Fire TV while a movie plays](docs/images/popup-mockup.svg)
-<sub>Illustration. The real popup's look comes from the QuickBars app.</sub>
+![A camera popup in the corner of a Fire TV while a movie plays](docs/images/firetv-popup-real.jpg)
+<sub>A real Fire TV screenshot (<i>Big Buck Bunny</i> playing, © Blender Foundation,
+<a href="https://peach.blender.org/">peach.blender.org</a>, CC BY 3.0) with an illustrated
+camera feed; no real camera views are published. The popup's exact look comes from the QuickBars app.</sub>
 
 Live RTSP picture-in-picture in the corner of the screen, on every Fire TV you choose,
 for 30 seconds, then it gets out of the way. Netflix, Prime Video, YouTube, Kodi, the home
